@@ -2,6 +2,7 @@
 
 Open the interactive app: https://dwelltime-tools-qcs4x4cth3izy5pu6waqd7.streamlit.app/
 &nbsp;·&nbsp; no installation required
+
 **Note:** The web app may take a while to load when accessed for the first time or after a period of inactivity. This is because the hosted Streamlit app may go to sleep when idle. Please wait a moment for it to wake up.
 
 Tools for quantifying the accuracy and precision of kinetic rates inferred by
