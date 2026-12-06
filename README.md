@@ -7,10 +7,6 @@ Tools for quantifying the accuracy and precision of kinetic rates inferred by
 dwell-time analysis of two-state and three-state Markov processes, in
 Continuous Mode (CM) and DyeCycling Mode (DM).
 
-- **Accuracy** is reported as the relative bias, b_r = |bias(τ_a)|/τ_a + |bias(τ_b)|/τ_b (%).
-- **Precision** is reported as the relative uncertainty, σ_r = 1.96·(SD(τ_a)/τ_a + SD(τ_b)/τ_b) (%),
-  the half-width of the 95 % confidence interval.
-
 All tools describe a realistic data set: **M traces** (molecules) are recorded
 and the dwells of all traces are pooled.
 
