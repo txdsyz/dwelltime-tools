@@ -10,15 +10,20 @@ st.divider()
 st.markdown("""
 Pick a tool from the sidebar.
 
-**Analytical error models** — closed-form bias and confidence interval,
-results are instant.
+Every tool describes a realistic data set of **M traces** (molecules) whose
+dwells are pooled, and reports **accuracy** as the relative bias $b_r$ and
+**precision** as the relative uncertainty $\\sigma_r$ (half-width of the 95 %
+confidence interval).
 
-- *CM model* — a single trace of fixed length
-- *DM model* — alternating bright and dark windows
+**Analytical models**: closed-form results, instant.
 
-**Monte Carlo simulations** — trajectories are generated and re-analysed,
-so these take from seconds to minutes.
+- *CM model*: traces observed continuously until photobleaching
+- *DM model*: alternating bright and dark windows (lengths in sampling points)
 
-- *CM / DM simulation* — two-state
-- *CM / DM 3-state* — three-state, symmetric branching (p = 0.5)
+**Simulations**: trajectories are generated and re-analysed, so these take
+from seconds to minutes. *Number of simulations* is the number of independent
+data sets used to compute bias and uncertainty.
+
+- *CM / DM simulation*: two-state
+- *CM / DM 3-state simulation*: three-state, symmetric branching (p = 0.5)
 """)

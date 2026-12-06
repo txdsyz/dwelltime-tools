@@ -3,7 +3,8 @@ import numpy as np
 
 #st.set_page_config(page_title="CM Two-State Markov — Simulation", layout="centered")
 
-st.title("CM Two-State Markov Process Simulation")
+st.title("CM Two-State Markov Process: Simulation")
+st.caption("Monte Carlo simulation of M traces terminated by photobleaching; the dwells of all traces are pooled.")
 st.divider()
 
 
@@ -196,11 +197,11 @@ col1, col2 = st.columns(2)
 with col1:
     tau_a = st.number_input(r"$\tau_a$ (s)", min_value=1e-9, value=10.0, format="%.4f")
     L = st.number_input("Mean trace length L (s)", min_value=1e-9, value=100.0, format="%.4f")
-    N_traces = st.number_input("Number of traces N", min_value=1, value=5, step=1)
+    N_traces = st.number_input("Number of traces M", help="Traces per data set; the dwells of all traces are pooled.", min_value=1, value=5, step=1)
 with col2:
     tau_b = st.number_input(r"$\tau_b$ (s)", min_value=1e-9, value=10.0, format="%.4f")
     f0 = st.number_input(r"Sampling frequency $f_0$ (Hz)", min_value=1e-9, value=1.0, format="%.4f")
-    M = st.number_input("Monte Carlo runs M", min_value=1, value=10, step=1)
+    M = st.number_input("Number of simulations", help="Independent repetitions of the whole data set; bias and uncertainty are computed over these repetitions.", min_value=1, value=10, step=1)
 
 
 st.write("")
@@ -233,29 +234,29 @@ if st.button("▶  Run simulation", type="primary", use_container_width=True):
 
         st.divider()
         if np.isnan(ta):
-            st.error(f"Not enough valid runs: {nva} of {int(M)} (minimum {minValid}). "
+            st.error(f"Not enough valid simulations: {nva} of {int(M)} (minimum {minValid}). "
                       "The traces are too short, or the dwells are unresolvable at this f0. "
-                      "Try a longer L, a higher f0, or larger N.")
+                      "Try a longer L, a higher f0, or more traces M.")
         else:
             m1, m2 = st.columns(2)
-            m1.metric("Total Relative Bias", f"{abs(Rba) + abs(Rbb):.4f} %")
-            m2.metric("Total Relative Variation", f"{Rsa + Rsb:.4f} %")
+            m1.metric("Accuracy: relative bias $b_r$", f"{abs(Rba) + abs(Rbb):.4f} %")
+            m2.metric("Precision: relative uncertainty $\\sigma_r$", f"{Rsa + Rsb:.4f} %")
 
             st.divider()
             c1, c2 = st.columns(2)
             with c1:
                 st.markdown(r"$\tau_a$")
                 st.write(f"true : `{tau_a:.4g}` s   measured : `{ta:.4g}` s")
-                st.write(f"Bias: `{ba:.4e}`")
-                st.write(f"Variation: `{sa:.4e}`")
+                st.write(f"Bias (s): `{ba:.4e}`")
+                st.write(f"Standard deviation (s): `{sa:.4e}`")
             with c2:
                 st.markdown(r"$\tau_b$")
                 st.write(f"true : `{tau_b:.4g}` s   measured : `{tb:.4g}` s")
-                st.write(f"Bias: `{bb:.4e}`")
-                st.write(f"Variation: `{sb:.4e}`")
+                st.write(f"Bias (s): `{bb:.4e}`")
+                st.write(f"Standard deviation (s): `{sb:.4e}`")
 
             st.divider()
-            st.caption(f"Valid runs: {nva} / {int(M)}   |   mean pooled dwell-A events per run: {nEvt:.1f}")
+            st.caption(f"Valid simulations: {nva} / {int(M)}   |   mean pooled dwell-A count per simulation: {nEvt:.1f}")
 
     except Exception as ex:
         st.error(f"Error: {ex}")
