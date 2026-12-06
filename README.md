@@ -1,6 +1,6 @@
 # Dwell-time analysis tools
 
-▶ Open the interactive app: https://dwelltime-tools-qcs4x4cth3izy5pu6waqd7.streamlit.app/
+Open the interactive app: https://dwelltime-tools-qcs4x4cth3izy5pu6waqd7.streamlit.app/
 &nbsp;·&nbsp; no installation required
 
 Tools for quantifying the accuracy and precision of kinetic rates inferred by
