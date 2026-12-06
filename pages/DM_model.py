@@ -33,7 +33,6 @@ with col2:
                                 help="Mean length of a dark period, in sampling points.")
 
 T_on, T_off = T_on_pts / f0, T_off_pts / f0
-st.caption(f"$T_{{on}}$ = {T_on:.4g} s,  $T_{{off}}$ = {T_off:.4g} s at $f_0$ = {f0:g} Hz")
 
 st.write("")
 st.markdown("**Experiment scale — choose ONE input:**")
