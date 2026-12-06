@@ -22,7 +22,6 @@ with col2:
     L_pts = st.number_input("Mean trace length L (sampling points)", min_value=1.0, value=500.0,
                             format="%.1f", help="Mean number of points per trace before photobleaching.")
 
-st.caption(f"L = {L_pts / f0:.4g} s at $f_0$ = {f0:g} Hz")
 
 st.write("")
 st.markdown("**Experiment scale — choose ONE input:**")
